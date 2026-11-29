@@ -701,7 +701,8 @@ ul,ol{list-style:none}
   pointer-events:none;
 }
 /* the fallback keeps the same brass ramp, without the moving glyphs */
-.ascii-host.gradient-ascii--fallback{background-color:var(--brass)}
+.ascii-host{background-color:var(--brass)}
+.ascii-host.gradient-ascii--fallback{color:var(--ink)}
 .ascii-host>blockquote{position:relative;z-index:2;color:var(--ink)}
 
 /* a soft vignette so the type never fights the brightest part of the field */
