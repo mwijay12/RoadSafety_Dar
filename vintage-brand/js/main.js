@@ -11,6 +11,7 @@ import { load } from './content.js';
 import { quote } from './quote.js';
 import { splash } from './splash.js';
 import { grainient } from './grainient.js';
+import { gradientascii } from './gradientascii.js';
 
 gsap.registerPlugin(CSSPlugin, ScrollTrigger);
 
@@ -239,6 +240,47 @@ function grain() {
     speed: 0.55,
     stir: 0.8,
     intro: true,
+    dpr: 1.5,
+  });
+}
+
+/* ============================================================
+   04c · ASCII FIELD — GradientASCII on the quote plate. The brass
+        section becomes a wall of counter type lit from below, with the
+        quote carved out of it. Characters are slats and dots rather
+        than a developer ramp; the ramp runs brass, not blue.
+   ============================================================ */
+function ascii() {
+  const host = document.querySelector('[data-ascii]');
+  if (!host) return;
+  host.classList.add('ascii-host');
+  // Reduced motion still gets the plate — the module renders one static frame
+  // and never starts the clock, so the brass still has its texture. Only the
+  // movement is dropped, not the material.
+  // lightMode is not cosmetic here: the quote plate is brass with ink type,
+  // so the field has to stay light and the glyphs have to be the dark
+  // material. Running the component's dark default turns the section black
+  // and takes the quote's contrast with it.
+  gradientascii(host, {
+    colors: ['#C9A45B', '#E0BE74', '#E7C77A', '#F2DFAE'],
+    shape: 'horizon',
+    characters: ' .:-=+*#%@',
+    cellSize: 18,
+    density: 0.55,
+    glyphOpacity: 0.34,
+    glow: 0.12,
+    flicker: 0.1,
+    softness: 0.45,
+    scale: 1.25,
+    flow: 0.7,
+    speed: 0.5,
+    gradientOpacity: 0.85,
+    grain: 0.05,
+    variation: 3,
+    scrambleRadius: 0.12,
+    clickEffect: 'wave',
+    intro: true,
+    lightMode: true,
     dpr: 1.5,
   });
 }
@@ -476,8 +518,9 @@ function boot() {
     range();
     pulse();
     chrome();
-    // LAST: grainient inserts a canvas into the statement section, and any
-    // module that reads container.textContent must have run before it does
+    // LAST: both canvas modules insert a canvas into their section, and any
+    // module that reads container.textContent must have run before they do
+    ascii();
     grain();
     ScrollTrigger.refresh();
   };

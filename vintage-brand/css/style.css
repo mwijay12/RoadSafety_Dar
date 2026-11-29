@@ -688,3 +688,31 @@ ul,ol{list-style:none}
 /* scroll cue: a hairline that fills as the page is read */
 .scroll-progress{background:transparent}
 .scroll-progress i{background:var(--brass-l);box-shadow:0 0 12px rgba(231,199,122,.4)}
+
+/* ---------- GradientASCII field (quote) ----------
+   The component injects its own canvas as the first child, so the section
+   only has to become a stacking context; the blockquote rides above it.
+   Without WebGL the module paints a layered gradient instead, and the type
+   below is still brass-on-ink, so the fallback is legible either way. */
+.ascii-host{position:relative;isolation:isolate;overflow:hidden}
+.ascii-host>.gradient-ascii__canvas{
+  position:absolute;inset:0;z-index:0;
+  display:block;width:100%;height:100%;
+  pointer-events:none;
+}
+/* the fallback keeps the same brass ramp, without the moving glyphs */
+.ascii-host.gradient-ascii--fallback{background-color:var(--brass)}
+.ascii-host>blockquote{position:relative;z-index:2;color:var(--ink)}
+
+/* a soft vignette so the type never fights the brightest part of the field */
+.ascii-host::after{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:radial-gradient(110% 80% at 50% 50%,rgba(13,21,18,0) 38%,rgba(13,21,18,.16) 100%);
+  mix-blend-mode:multiply;
+}
+
+/* the quote is the one section whose size quote.js measures; the field must
+   not change the box, so the canvas is out of flow in every case */
+@media (prefers-reduced-motion: reduce){
+  .ascii-host>.gradient-ascii__canvas{display:none}
+}
