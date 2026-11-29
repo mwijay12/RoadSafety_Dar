@@ -474,6 +474,19 @@ function chrome() {
   fade.className = 'page-veil';
   fade.setAttribute('aria-hidden', 'true');
   document.body.appendChild(fade);
+
+  // A restored page (Back / Forward) carries its frozen DOM back with it,
+  // veil and all. CSS already fades the veil out on its own, but a restored
+  // page also needs the class gone so the element cannot be re-animated by
+  // anything that follows, and so scroll-driven styling starts clean.
+  const clearVeil = () => fade.classList.remove('is-on');
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted) clearVeil();
+  });
+  // A page that finished unloading normally starts hidden; drop the class
+  // as soon as the page is actually shown again from the bfcache path.
+  window.addEventListener('pagehide', clearVeil);
+
   document.addEventListener('click', (e) => {
     const a = e.target.closest('a[href]');
     if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
@@ -483,6 +496,9 @@ function chrome() {
     if (url.origin !== location.origin) return;
     if (reduced) return;
     e.preventDefault();
+    fade.classList.remove('is-on');
+    // restart the CSS animation so a second click still gets a full pass
+    void fade.offsetWidth;
     fade.classList.add('is-on');
     setTimeout(() => { location.href = url.href; }, 380);
   });

@@ -156,6 +156,9 @@
       Edits are stored in this browser, so they show on this device only.
       <strong>Publish</strong> copies a finished <code>js/content-data.js</code> to your clipboard —
       commit it and the site ships with your content for every visitor.
+      After you commit it, run <code>node scripts/prerender.mjs</code> once: the no-JS
+      copy of the board and the menu is baked into the HTML, and that command
+      regenerates it so the two cannot disagree.
     </p>
   </aside>
 

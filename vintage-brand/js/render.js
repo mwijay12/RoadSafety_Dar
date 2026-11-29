@@ -82,9 +82,10 @@ export function flavourDots(content) {
     b.dataset.go = String(i);
     b.setAttribute('aria-label', f.name);
     if (i === 0) b.className = 'is-live';
-    const i2 = document.createElement('i');
-    i2.style.setProperty('--dot', f.field);
-    b.appendChild(i2);
+    // on the button, not the dot: the static markup in index.html does the
+    // same, so the no-JS and JS versions paint identically
+    b.style.setProperty('--dot', f.field);
+    b.appendChild(document.createElement('i'));
     li.appendChild(b);
     list.appendChild(li);
   });

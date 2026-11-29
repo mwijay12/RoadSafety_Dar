@@ -106,11 +106,55 @@
         </h2>
       </div>
 
+      <!-- Rendered as real markup, not built by script. The site has to read
+           and print with JS off: the rail used to be an empty div that only
+           existed once render.js ran. js/render.js still re-renders it from
+           saved content (so admin edits win), it just has something to
+           replace. Keep in sync with js/content.js DEFAULTS.cards. -->
       <div class="board__rail" data-rail>
-        <!-- Cards are rendered from content (js/content.js) so the admin panel
-             can edit them. Layout is unchanged: slab card first, a photo card
-             spliced in mid-rail, brass menu link last. -->
-      </div>
+        <article class="card card--slab">
+          <span class="card__n">01</span>
+          <h3>Rozela</h3>
+          <p class="card__sub">Roselle</p>
+          <p class="card__copy">Deep crimson, steeped not sweetened. The one people come back for.</p>
+          <span class="card__price">1,000</span>
+        </article>
+        <article class="card">
+          <span class="card__n">02</span>
+          <h3>Embe</h3>
+          <p class="card__sub">Mango</p>
+          <p class="card__copy">Thick as custard in season, loosened with a little lime.</p>
+          <span class="card__price">1,000</span>
+        </article>
+        <article class="card">
+          <span class="card__n">03</span>
+          <h3>Nado</h3>
+          <p class="card__sub">House signature</p>
+          <p class="card__copy">Parachichi, nanasi, embe, passion. Avocado gives it the body.</p>
+          <span class="card__price">2,000</span>
+        </article>
+        <article class="card card--photo">
+          <img src="assets/img/range-labelled.jpg" alt="Five bottles of cold-pressed juice with Vintage Juice Point labels against a terracotta wall" loading="lazy" />
+        </article>
+        <article class="card">
+          <span class="card__n">04</span>
+          <h3>Angel</h3>
+          <p class="card__sub">Coast blend</p>
+          <p class="card__copy">Rozela, tangawizi, ndimu, ubuyu, ukwaju. Sour, warm, cold all at once.</p>
+          <span class="card__price">3,000</span>
+        </article>
+        <article class="card">
+          <span class="card__n">05</span>
+          <h3>Nado Rich</h3>
+          <p class="card__sub">Meal in a glass</p>
+          <p class="card__copy">Parachichi, ndizi, tende, embe, yogurt. Breakfast for people in a hurry.</p>
+          <span class="card__price">4,000</span>
+        </article>
+        <article class="card card--end">
+          <p class="kicker">All 22 blends</p>
+          <a class="giant-link" href="menu.html" aria-label="Read the full menu"><span class="ln">Read </span><span class="ln">the </span><span class="ln">menu</span><svg viewBox="0 0 24 12" aria-hidden="true"><path d="M0 6h22M17 1l5 5-5 5"/></svg></a>
+        </article>
+</div>
 
       <footer class="board__foot"><span>Prices in TZS</span><span class="board__hint">Keep scrolling<svg viewBox="0 0 34 12" aria-hidden="true"><path d="M0 6h30M25 1l5 5-5 5" /></svg></span></footer>
     </div>
@@ -129,9 +173,17 @@
         <img data-flavour-img src="assets/img/cups-terracotta.jpg" alt="Layered takeaway cups of fresh juice on a brass counter" loading="lazy" />
       </div>
 
+      <!-- One dot per flavour. Static markup so the switcher is usable with
+           no JS (the first flavour's copy is the default above); render.js
+           rebuilds them from saved content when script runs. -->
       <ol class="flavour__dots" data-flavour-list>
-        <!-- one dot per flavour, rendered from content by js/render.js -->
-      </ol>
+          <li><button type="button" data-go="0" class="is-live" aria-label="Rozela" style="--dot:#6E1B2E"><i></i></button></li>
+          <li><button type="button" data-go="1" aria-label="Ukwaju" style="--dot:#B85C38"><i></i></button></li>
+          <li><button type="button" data-go="2" aria-label="Embe" style="--dot:#E9A23B"><i></i></button></li>
+          <li><button type="button" data-go="3" aria-label="Nanasi" style="--dot:#E7C77A"><i></i></button></li>
+          <li><button type="button" data-go="4" aria-label="Parachichi" style="--dot:#8FA65B"><i></i></button></li>
+          <li><button type="button" data-go="5" aria-label="Vintage Angel" style="--dot:#C9A45B"><i></i></button></li>
+</ol>
     </div>
   </section>
 

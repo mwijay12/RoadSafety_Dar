@@ -282,6 +282,8 @@ ul,ol{list-style:none}
 }
 .flavour__dots i{
   display:block;width:11px;height:11px;border-radius:50%;
+  /* --dot may be set on the button (static markup) or on the dot itself
+     (js/render.js); inherit so both paths paint the right colour */
   background:var(--dot);outline:1px solid rgba(247,241,227,.5);outline-offset:3px;
   transition:transform .4s var(--ease),outline-color .4s;
 }
@@ -677,13 +679,36 @@ ul,ol{list-style:none}
              linear-gradient(to bottom,rgba(13,21,18,0),rgba(13,21,18,.10));
 }
 
-/* the veil that carries a click across pages */
+/* The veil that carries a click across pages.
+   A page restored from the back/forward cache keeps its DOM exactly as it
+   was frozen — including an opaque veil — which is why Back used to land on
+   a solid ink screen until a manual refresh. js/main.js clears it on
+   pageshow; the animation below is the half that needs no script at all, so
+   the page frees itself even if not one line of JS runs on the restore.
+
+   The fade-in, the hold and the clear live in one animation rather than a
+   transition plus a timer, because the hold has to outlast the 380ms the
+   click handler waits before navigating. Timing: 0–38% (0–340ms) fade in,
+   38–62% (340–560ms) hold through the navigation, 62–100% clear. A restored
+   page therefore has at most ~470ms of veil left, not a blank screen. */
 .page-veil{
   position:fixed;inset:0;z-index:190;pointer-events:none;
-  background:var(--ink);opacity:0;
-  transition:opacity .38s var(--ease);
+  background:var(--ink);
+  opacity:0;
 }
-.page-veil.is-on{opacity:1}
+.page-veil.is-on{
+  animation:veilPass .9s linear both;
+}
+@keyframes veilPass{
+  0%   {opacity:0;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+  38%  {opacity:1;animation-timing-function:linear}
+  62%  {opacity:1;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+  100% {opacity:0}
+}
+/* reduced motion gets the cover without the choreography */
+@media (prefers-reduced-motion:reduce){
+  .page-veil.is-on{animation:veilPass 0s linear both}
+}
 
 /* scroll cue: a hairline that fills as the page is read */
 .scroll-progress{background:transparent}
