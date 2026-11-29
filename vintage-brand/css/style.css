@@ -122,25 +122,7 @@ ul,ol{list-style:none}
     linear-gradient(to top,rgba(13,21,18,.96) 0%,rgba(13,21,18,.55) 38%,rgba(13,21,18,.05) 68%,rgba(13,21,18,.62) 100%),
     radial-gradient(130% 80% at 74% 26%,transparent 34%,rgba(13,21,18,.72) 100%);
 }
-/* The WebGL wash sits between the photograph and the copy. It has its own
-   CSS gradient as a base, so with no WebGL, no JS or reduced motion the hero
-   still has a warm field instead of a hole. The canvas is transparent where
-   the shader leaves the photograph alone. */
-.hero__field{
-  position:absolute;inset:0;z-index:1;pointer-events:none;
-  background:
-    radial-gradient(120% 85% at 40% 78%,rgba(231,199,122,.22),transparent 62%),
-    radial-gradient(95% 70% at 72% 34%,rgba(200,107,63,.26),transparent 68%);
-}
-.hero__field .herofield__canvas{
-  position:absolute;inset:0;display:block;
-  width:100%;height:100%;
-  /* the shader premultiplies its own alpha, so no blend mode and no opacity
-     here: the layer is the wash, the photograph is the page */
-}
-@media (prefers-reduced-motion:reduce){
-  .hero__field .herofield__canvas{opacity:.7}
-}
+/* The hero is the photograph. Nothing is drawn over it. */
 .hero__grain{
   position:absolute;inset:0;z-index:2;pointer-events:none;opacity:.14;mix-blend-mode:overlay;
   background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.6'/></svg>");
@@ -764,8 +746,8 @@ ul,ol{list-style:none}
 
 /* ---------- hero film (mounted only when the file exists) ----------
    The photograph stays underneath as the poster. When js/herofilm.js finds
-   a real video it layers this above the still and below the WebGL wash, so
-   the wash keeps compositing over whichever source is showing. */
+   a real video it layers this above the still. Nothing else is drawn over
+   the hero — the photograph and the film are enough. */
 .hero__film{
   position:absolute;inset:0;z-index:1;
   width:100%;height:100%;object-fit:cover;object-position:52% 30%;
@@ -779,4 +761,83 @@ ul,ol{list-style:none}
 .hero__media.has-film img{opacity:0;transition:opacity .9s var(--ease)}
 @media (prefers-reduced-motion:reduce){
   .hero__film,.hero__media.has-film img{transition:none}
+}
+
+/* ---------- transition bands ----------
+   The seam between two colour sections used to be a hard cut. That is the
+   one place a moving field belongs: the hero is a photograph and should
+   never have anything drawn over it, but the join between ink and terra has
+   no material of its own.
+
+   Each band is a few hundred pixels of the two sections' colours, painted
+   by js/herofield.js and scroll-driven, so the change resolves while you
+   pass rather than snapping. Height is in svh so it stays proportional on
+   a phone without eating a whole screen.
+
+   The .band__field carries a CSS gradient from the same two colours before
+   the first frame, so there is never a blank strip — that gradient is also
+   the finished state when WebGL or motion is unavailable. */
+.band{
+  position:relative;height:clamp(110px,13svh,170px);
+  /* the band's own bg is the destination colour: if the canvas is slow the
+     strip is already the right colour, just flat */
+  background:var(--band-to,var(--band-to-fallback,var(--ink)));
+  overflow:hidden;
+}
+.band__field{
+  position:absolute;inset:0;display:block;
+  /* the two colours come from the data attributes on the band, so the ramp
+     is correct with JS off and identical to what the shader paints. The
+     generic rule below is only the last resort if neither is present. */
+  background-image:linear-gradient(
+    to bottom,
+    var(--band-from,var(--band-from-fallback,var(--ink))) 0%,
+    var(--band-to,var(--band-to-fallback,var(--ink))) 100%);
+}
+/* Palette lives in the markup: a band names the colour it leaves and the
+   colour it enters, and these rules turn those names into the custom
+   properties the shader and the CSS twin both read. They point at the root
+   tokens, so a band is never a second place a hex is written down.
+   Add data-band-to="roselle" and it works, because the token already exists. */
+[data-band][data-band-from="ink"]{--band-from-fallback:var(--ink)}
+[data-band][data-band-to="ink"]{--band-to-fallback:var(--ink)}
+[data-band][data-band-from="ink-2"]{--band-from-fallback:var(--ink-2)}
+[data-band][data-band-to="ink-2"]{--band-to-fallback:var(--ink-2)}
+[data-band][data-band-from="terra"]{--band-from-fallback:var(--terra)}
+[data-band][data-band-to="terra"]{--band-to-fallback:var(--terra)}
+[data-band][data-band-from="brass"]{--band-from-fallback:var(--brass)}
+[data-band][data-band-to="brass"]{--band-to-fallback:var(--brass)}
+[data-band][data-band-from="ivory"]{--band-from-fallback:var(--ivory)}
+[data-band][data-band-to="ivory"]{--band-to-fallback:var(--ivory)}
+[data-band][data-band-from="roselle"]{--band-from-fallback:var(--roselle)}
+[data-band][data-band-to="roselle"]{--band-to-fallback:var(--roselle)}
+
+/* the accent is the warm note the shader rides on the seam, keyed to the
+   destination because that is the colour you are travelling toward */
+[data-band][data-band-to="ink"]{--band-accent-fallback:var(--brass)}
+[data-band][data-band-to="ink-2"]{--band-accent-fallback:var(--brass)}
+[data-band][data-band-to="terra"]{--band-accent-fallback:var(--brass-l)}
+[data-band][data-band-to="brass"]{--band-accent-fallback:var(--ivory)}
+[data-band][data-band-to="ivory"]{--band-accent-fallback:var(--terra)}
+[data-band][data-band-to="roselle"]{--band-accent-fallback:var(--brass-l)}
+
+.band__field .field__canvas{
+  position:absolute;inset:0;display:block;
+  width:100%;height:100%;
+}
+/* a hairline at each end keeps the band from looking like a gradient that
+   leaked out of the section above */
+.band__edge{
+  position:absolute;inset:0;pointer-events:none;
+  /* A soft lip where the band meets each section, so the seam reads as a
+     folded edge rather than a gradient that leaked. Darkening is not right
+     over every palette (a dark lip on ivory is mud), so this is a white
+     lip at low alpha instead: it lifts on dark colours, warms on terracotta,
+     and disappears on brass. */
+  background:
+    linear-gradient(to bottom,rgba(255,255,255,.07),transparent 16%,transparent 84%,rgba(255,255,255,.07));
+}
+/* reduced motion: no canvas, the CSS twin is final */
+@media (prefers-reduced-motion:reduce){
+  .band__field .field__canvas{display:none}
 }

@@ -80,17 +80,6 @@ function hero() {
     poster: 'assets/img/hero-sign.jpg',
   });
 
-  const field = document.querySelector('[data-herofield]');
-  if (field) {
-    herofield(field, {
-      dpr: 1.5,
-      shimmer: 0.03,
-      speed: 1,
-      intro: true,
-      scrollTarget: '.hero',
-      pointer: !reduced,
-    });
-  }
   const tl = gsap.timeline({ defaults: { ease: E.expo } });
 
   tl.set('.hero__media img', { scale: 1.18 })
@@ -311,6 +300,29 @@ function ascii() {
     intro: true,
     lightMode: true,
     dpr: 1.5,
+  });
+}
+
+/* ============================================================
+   04d · TRANSITION BANDS — the seam between two colour sections,
+        given a material.
+
+        Nothing here knows what the colours are. Each band carries its own
+        data-band-from / data-band-to names, the stylesheet turns those into
+        CSS custom properties, and js/herofield.js reads them back. So a new
+        band is three attributes in the HTML and nothing else.
+   ============================================================ */
+function bands() {
+  document.querySelectorAll('[data-band]').forEach((host) => {
+    const field = host.querySelector('[data-herofield]');
+    if (!field) return;
+
+    herofield(field, {
+      dpr: 1.5,
+      shimmer: 0.014,
+      speed: 1,
+      pointer: !reduced,
+    });
   });
 }
 
@@ -562,6 +574,7 @@ function boot() {
     flavour();
     range();
     pulse();
+    bands();
     chrome();
     // LAST: both canvas modules insert a canvas into their section, and any
     // module that reads container.textContent must have run before they do

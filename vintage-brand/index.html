@@ -44,10 +44,6 @@
   <!-- ══════════ 01 · HERO ══════════ -->
   <section class="hero" data-theme="ink">
     <div class="hero__media"><img src="assets/img/hero-sign.jpg" alt="A hand holds a bottle of roselle juice in front of the Vintage Juice Point brass-rimmed sign on a terracotta wall" /></div>
-    <!-- WebGL light on top of the photograph, scroll-aware. js/herofield.js
-         puts a canvas here; without WebGL the CSS wash in .hero__field is
-         what you see, so this is never an empty layer. -->
-    <div class="hero__field" data-herofield aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
 
     <div class="hero__top">
@@ -80,6 +76,16 @@
   </section>
 
   <!-- ══════════ 03 · STATEMENT (terracotta field) ══════════ -->
+  <!-- Transition band: the WebGL field where "ink" becomes "terra".
+       Decorative only, so it is aria-hidden and only a few vh tall.
+       js/herofield.js paints it; without WebGL the CSS gradient in
+       .band__field is the same ramp, so nothing is ever blank. -->
+  <div class="band" data-band data-band-from="ink" data-band-to="terra" aria-hidden="true">
+    <div class="band__field" data-herofield>
+      <span class="band__edge"></span>
+    </div>
+  </div>
+
   <section class="statement grain-host" data-theme="terra" data-grain>
     <p class="kicker kicker--ink">01 — The point</p>
     <h2 class="statement__text" data-words data-statement>
@@ -98,6 +104,9 @@
   </section>
 
   <!-- ══════════ 04 · BOARD — pinned horizontal menu ══════════ -->
+  <div class="band" data-band data-band-from="terra" data-band-to="ink" aria-hidden="true">
+    <div class="band__field" data-herofield><span class="band__edge"></span></div>
+  </div>
   <section class="board" id="menu" data-theme="ink">
     <div class="board__pin">
       <div class="board__head">
@@ -221,6 +230,9 @@
   </section>
 
   <!-- ══════════ 06b · THE PULSE — terracotta field, live counters ══════════ -->
+  <div class="band" data-band data-band-from="ink" data-band-to="terra" aria-hidden="true">
+    <div class="band__field" data-herofield><span class="band__edge"></span></div>
+  </div>
   <section class="pulse" id="numbers" data-theme="terra" aria-labelledby="pulse-h">
     <div class="pulse__in">
       <p class="kicker kicker--ink">04b — The point, in numbers</p>
@@ -255,6 +267,9 @@
   </section>
 
   <!-- ══════════ 07 · QUOTE (brass field) ══════════ -->
+  <div class="band" data-band data-band-from="terra" data-band-to="brass" aria-hidden="true">
+    <div class="band__field" data-herofield><span class="band__edge"></span></div>
+  </div>
   <section class="quote ascii-host" data-theme="brass" data-ascii>
     <blockquote>
       <!-- composed by js/quote.js; the rows are rebuilt to fill the field, so
@@ -268,6 +283,16 @@
   </section>
 
   <!-- ══════════ 08 · VISIT ══════════ -->
+  <!-- Transition band: the WebGL field where "brass" becomes "ink".
+       Decorative only, so it is aria-hidden and only a few vh tall.
+       js/herofield.js paints it; without WebGL the CSS gradient in
+       .band__field is the same ramp, so nothing is ever blank. -->
+  <div class="band" data-band data-band-from="brass" data-band-to="ink" aria-hidden="true">
+    <div class="band__field" data-herofield>
+      <span class="band__edge"></span>
+    </div>
+  </div>
+
   <section class="visit" id="visit" data-theme="ink">
     <div class="visit__head">
       <p class="kicker">05 — Visit</p>

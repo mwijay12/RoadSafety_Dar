@@ -532,13 +532,22 @@ export function grainient(container, options = {}) {
   const onLeave = () => { pointer.inside = false; };
   const onVisibility = () => { last = 0; wake(); };
 
-  const ro = new ResizeObserver(resize);
-  ro.observe(container);
-  const io = new IntersectionObserver((entries) => {
-    visible = entries.some((e) => e.isIntersecting);
-    if (visible) { last = 0; wake(); }
-  });
-  io.observe(container);
+  /* Guarded and window-qualified. An older browser, a test harness, or a
+     page in a webview without these APIs should lose the grain, not the
+     rest of the boot sequence — an uncaught throw here used to take every
+     module after it down with it. */
+  const ro = window.ResizeObserver ? new window.ResizeObserver(resize) : null;
+  if (ro) ro.observe(container);
+  else window.addEventListener('resize', resize);
+
+  const io = window.IntersectionObserver
+    ? new window.IntersectionObserver((entries) => {
+        visible = entries.some((e) => e.isIntersecting);
+        if (visible) { last = 0; wake(); }
+      })
+    : null;
+  if (io) io.observe(container);
+  else visible = true;
   window.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('pointerdown', onDown, { passive: true });
   document.documentElement.addEventListener('pointerleave', onLeave);
@@ -551,8 +560,9 @@ export function grainient(container, options = {}) {
     if (disposed) return;
     disposed = true;
     cancelAnimationFrame(raf);
-    ro.disconnect();
-    io.disconnect();
+    if (ro) ro.disconnect();
+    else window.removeEventListener('resize', resize);
+    if (io) io.disconnect();
     window.removeEventListener('pointermove', onMove);
     window.removeEventListener('pointerdown', onDown);
     document.documentElement.removeEventListener('pointerleave', onLeave);
