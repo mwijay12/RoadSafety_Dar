@@ -11,9 +11,10 @@
     <circle cx="190" cy="210" r="121" stroke-width="1.5" opacity="0.8"/>
     <path d="M96 230 Q190 158 284 230" stroke-width="1.5" opacity="0.45"/>
     <path d="M118 252 Q190 214 262 252" stroke-width="1.5" opacity="0.35"/>
-    <path d="M140 172 L240 172 L228 268 Q226 280 214 280 L166 280 Q154 280 152 268 Z" stroke-width="7"/>
-    <path d="M132 172 L248 172" stroke-width="7"/>
-    <path d="M218 166 L239 102 L259 102" stroke-width="7"/>
+    <path d="M143 174 L237 174 L226 268 Q224 280 212 280 L168 280 Q156 280 154 268 Z" stroke-width="7"/>
+    <path d="M130 174 L250 174" stroke-width="8"/>
+    <path d="M146 174 Q146 138 190 138 Q234 138 234 174" stroke-width="7"/>
+    <path d="M214 142 L224 100 Q226 94 232 94 L262 94" stroke-width="7"/>
     <circle cx="190" cy="330" r="3" fill="url(#brass)" stroke="none"/>
   </g>
   <g font-family="Cormorant Garamond, Georgia, serif" fill="#F7F1E3">
