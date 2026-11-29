@@ -13,12 +13,19 @@
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
+<div class="splash" id="splash" aria-hidden="true">
+  <div class="splash__in">
+    <img class="splash__disc" src="assets/logo/label.svg" alt="" width="124" height="124" />
+    <p class="splash__word">Vintage Juice Point</p>
+    <span class="splash__bar"><i></i></span>
+  </div>
+</div>
 <a class="skip" href="#menu">Skip to menu</a>
 
 <!-- ══════════ chrome ══════════ -->
 <header class="nav" id="nav">
   <a class="nav__mark" href="#top" aria-label="Vintage Juice Point, top">
-    <svg viewBox="0 0 600 600" aria-hidden="true"><use href="assets/logo/mark.svg#mark" /></svg>
+    <img class="nav__disc" src="assets/logo/label.svg" alt="" width="28" height="28" />
     <span>Vintage</span>
   </a>
   <nav class="nav__links" aria-label="Sections">
@@ -69,7 +76,7 @@
   </section>
 
   <!-- ══════════ 03 · STATEMENT (terracotta field) ══════════ -->
-  <section class="statement" data-theme="terra">
+  <section class="statement grain-host" data-theme="terra" data-grain>
     <p class="kicker kicker--ink">01 — The point</p>
     <h2 class="statement__text" data-words data-statement>
       We do not invent flavour. We take what grows an hour out of the city, press it the same morning, and pour it over a brass counter on a street that smells of rain and diesel.

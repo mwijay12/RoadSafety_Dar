@@ -9,6 +9,8 @@ import { ScrollTrigger } from '../vendor/gsap/ScrollTrigger.js';
 import { init as renderContent } from './render.js';
 import { load } from './content.js';
 import { quote } from './quote.js';
+import { splash } from './splash.js';
+import { grainient } from './grainient.js';
 
 gsap.registerPlugin(CSSPlugin, ScrollTrigger);
 
@@ -207,6 +209,32 @@ function board() {
 }
 
 /* ============================================================
+   04b · GRAIN FIELD — a WebGL gradient behind the terracotta
+        statement, so the colour moves and breathes instead of sitting
+        flat. Reduced motion keeps the CSS field and never starts WebGL.
+   ============================================================ */
+function grain() {
+  const host = document.querySelector('[data-grain]');
+  if (!host || reduced) return;
+  // the palette is the brand's own terra/brass range, from shadow to light
+  grainient(host, {
+    colors: ['#7E3A1E', '#A9522C', '#C86B3F', '#D98456', '#E7C77A'],
+    angle: 118,
+    flow: 0.95,
+    scale: 1.15,
+    silk: 0.45,
+    grainAmount: 0.09,
+    grainSize: 1.35,
+    contrast: 1.04,
+    saturation: 0.94,
+    speed: 0.55,
+    stir: 0.8,
+    intro: true,
+    dpr: 1.5,
+  });
+}
+
+/* ============================================================
    05b · THE PULSE — numbers count up once, when the field arrives
    ============================================================ */
 function pulse() {
@@ -389,6 +417,25 @@ function chrome() {
     });
   }
 
+  // The page fades out before an internal navigation, so a click never
+  // lands as a hard cut. External links and modified clicks are untouched.
+  const fade = document.createElement('div');
+  fade.className = 'page-veil';
+  fade.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(fade);
+  document.addEventListener('click', (e) => {
+    const a = e.target.closest('a[href]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey || a.target === '_blank') return;
+    const href = a.getAttribute('href');
+    if (!href || href.startsWith('#') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
+    const url = new URL(href, location.href);
+    if (url.origin !== location.origin) return;
+    if (reduced) return;
+    e.preventDefault();
+    fade.classList.add('is-on');
+    setTimeout(() => { location.href = url.href; }, 380);
+  });
+
   const nav = document.getElementById('nav');
   let last = 0;
   if (!nav) return;
@@ -407,6 +454,26 @@ function chrome() {
 /* ============================================================ */
 function boot() {
   gsap.config({ nullTargetWarn: false });
+  // The hero timeline starts with the splash, not under it — otherwise the
+  // headline has already finished arriving by the time the page is visible.
+  const start = () => {
+    hero();
+    marquee();
+    quote(CONTENT); // compose the field first: headlines() reveals its rows
+    headlines();
+    statement();
+    board();
+    flavour();
+    range();
+    pulse();
+    chrome();
+    // LAST: grainient inserts a canvas into the statement section, and any
+    // module that reads container.textContent must have run before it does
+    grain();
+    ScrollTrigger.refresh();
+  };
+  splash().then(start);
+
   if (reduced) {
     root.classList.add('reduced');
     document.querySelectorAll('[data-reveal],.card,.w').forEach((el) => {
@@ -416,19 +483,9 @@ function boot() {
       const inner = ln.firstElementChild;
       if (inner) inner.style.transform = 'none';
     });
-    return;
+    // still build the content and the pinned sections: reduced motion turns
+    // the tweens off inside each module, it does not remove the layout
   }
-  hero();
-  marquee();
-  quote(CONTENT); // compose the field first: headlines() reveals its rows
-  headlines();
-  statement();
-  board();
-  flavour();
-  range();
-  pulse();
-  chrome();
-
   window.addEventListener('load', () => ScrollTrigger.refresh());
   let raf;
   window.addEventListener('resize', () => {

@@ -97,7 +97,7 @@ ul,ol{list-style:none}
 .nav.is-solid{background:rgba(13,21,18,.92);backdrop-filter:blur(14px)}
 .nav.is-solid::before{opacity:0}
 .nav__mark{display:flex;align-items:center;gap:11px;font-family:var(--serif);font-size:1.02rem;letter-spacing:.18em;text-transform:uppercase}
-.nav__mark svg{width:28px;height:28px;color:currentColor;flex:none}
+.nav__mark svg,.nav__disc{width:28px;height:28px;color:currentColor;flex:none;border-radius:50%}
 .nav__links{display:flex;gap:clamp(14px,2.2vw,34px);font-size:.68rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
 .nav__links a{position:relative;padding-bottom:3px}
 .nav__links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:right;transition:transform .5s var(--ease)}
@@ -616,3 +616,75 @@ ul,ol{list-style:none}
   .adm__preview{position:static;max-height:none}
   .adm__frame iframe{min-height:520px}
 }
+
+/* ============================================================
+   SPLASH — the label, once, while the fonts land
+   Covers the first paint so the page never flashes unstyled type.
+   Removed by js/splash.js; a no-JS visitor never sees it because the
+   .js class is what reveals it.
+   ============================================================ */
+.splash{
+  position:fixed;inset:0;z-index:200;
+  display:none;place-items:center;
+  background:var(--ink);
+  transition:opacity .7s var(--ease),visibility .7s;
+}
+.js .splash{display:grid}
+.splash.is-done{opacity:0;visibility:hidden;pointer-events:none}
+.splash__in{display:flex;flex-direction:column;align-items:center;gap:22px}
+.splash__disc{
+  width:clamp(84px,11vw,124px);height:auto;
+  animation:discIn 1.1s var(--ease) both;
+}
+@keyframes discIn{
+  from{opacity:0;transform:rotate(-14deg) scale(.82)}
+  to{opacity:1;transform:none}
+}
+.splash__word{
+  font-family:var(--serif);font-weight:600;font-size:.82rem;
+  letter-spacing:.42em;text-transform:uppercase;color:var(--stone);
+  opacity:0;animation:wordIn .9s var(--ease) .35s both;
+}
+@keyframes wordIn{from{opacity:0;letter-spacing:.7em}to{opacity:.9;letter-spacing:.42em}}
+.splash__bar{
+  width:84px;height:1px;background:var(--hair);overflow:hidden;margin-top:4px;
+}
+.splash__bar i{
+  display:block;height:100%;width:100%;background:var(--brass-l);
+  transform:scaleX(0);transform-origin:left;
+  animation:barIn 1.05s cubic-bezier(.5,0,.2,1) .2s both;
+}
+@keyframes barIn{to{transform:scaleX(1)}}
+@media (prefers-reduced-motion:reduce){
+  .splash__disc,.splash__word,.splash__bar i{animation:none;opacity:1;transform:none}
+  .js .splash{display:none}
+}
+
+/* ============================================================
+   GRAIN FIELD — WebGL gradient behind a section
+   ============================================================ */
+.grain-host{position:relative;isolation:isolate;overflow:hidden}
+.grain-host > .grainient-canvas,
+.grain-host > canvas.grainient-canvas{
+  position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0;
+}
+.grain-host > *:not(canvas){position:relative;z-index:1}
+/* the shell behind the canvas, so a slow WebGL start is not a white hole */
+.grain-host{background:var(--terra)}
+[data-grain]::after{
+  content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(120% 90% at 50% 0%,rgba(231,199,122,.10),transparent 60%),
+             linear-gradient(to bottom,rgba(13,21,18,0),rgba(13,21,18,.10));
+}
+
+/* the veil that carries a click across pages */
+.page-veil{
+  position:fixed;inset:0;z-index:190;pointer-events:none;
+  background:var(--ink);opacity:0;
+  transition:opacity .38s var(--ease);
+}
+.page-veil.is-on{opacity:1}
+
+/* scroll cue: a hairline that fills as the page is read */
+.scroll-progress{background:transparent}
+.scroll-progress i{background:var(--brass-l);box-shadow:0 0 12px rgba(231,199,122,.4)}
