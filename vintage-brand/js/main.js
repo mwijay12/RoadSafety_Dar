@@ -12,6 +12,8 @@ import { quote } from './quote.js';
 import { splash } from './splash.js';
 import { grainient } from './grainient.js';
 import { gradientascii } from './gradientascii.js';
+import { herofield } from './herofield.js';
+import { herofilm } from './herofilm.js';
 
 gsap.registerPlugin(CSSPlugin, ScrollTrigger);
 
@@ -70,6 +72,25 @@ function prepareLines(container) {
    ============================================================ */
 function hero() {
   const lines = prepareLines(document.querySelector('.hero__title'));
+
+  // The wash over the photograph. Reduced motion still gets the material —
+  // it renders one static frame — but no clock, no pointer, no drift.
+  // A film slot that costs nothing until a film exists. See herofilm.js.
+  herofilm(document.querySelector('.hero'), {
+    poster: 'assets/img/hero-sign.jpg',
+  });
+
+  const field = document.querySelector('[data-herofield]');
+  if (field) {
+    herofield(field, {
+      dpr: 1.5,
+      shimmer: 0.03,
+      speed: 1,
+      intro: true,
+      scrollTarget: '.hero',
+      pointer: !reduced,
+    });
+  }
   const tl = gsap.timeline({ defaults: { ease: E.expo } });
 
   tl.set('.hero__media img', { scale: 1.18 })
@@ -80,12 +101,17 @@ function hero() {
     .from('.hero__foot > *', { opacity: 0, y: 18, duration: 1, stagger: 0.1 }, 0.7)
     .from('.nav > *', { opacity: 0, y: -12, duration: 0.9, stagger: 0.07 }, 0.2);
 
+  // The hero leaving is the first transition a visitor sees, so it does
+  // more than slide: the type lifts and fades at a different rate to the
+  // media, the wash cools (in the shader), and the foot leaves first so the
+  // frame empties from the edges inward.
   gsap.timeline({
-    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.5 },
+    scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: 0.6 },
   })
-    .to('.hero__mid', { yPercent: -14, opacity: 0.1, ease: 'none' }, 0)
-    .to('.hero__media img', { yPercent: 10, ease: 'none' }, 0)
-    .to('.hero__foot', { opacity: 0, ease: 'none' }, 0);
+    .to('.hero__mid', { yPercent: -18, opacity: 0.06, ease: 'none' }, 0)
+    .to('.hero__top', { opacity: 0, y: -20, ease: 'none' }, 0)
+    .to('.hero__media img, .hero__film', { yPercent: 12, scale: 1.06, ease: 'none' }, 0)
+    .to('.hero__foot', { opacity: 0, y: 14, ease: 'none' }, 0);
 }
 
 /* ============================================================
@@ -210,10 +236,13 @@ function board() {
     return () => { slide.scrollTrigger && slide.scrollTrigger.kill(); };
   });
 
+  // Cards rise with a slight rotation so the rail reads as dealt, not as a
+  // list that faded in. The rotation is small enough to be felt, not seen.
   gsap.fromTo('.card',
-    { y: 34, opacity: 0 },
+    { y: 46, opacity: 0, rotate: 0.7, scale: 0.985 },
     {
-      y: 0, opacity: 1, duration: 0.85, stagger: 0.07, ease: E.out,
+      y: 0, opacity: 1, rotate: 0, scale: 1,
+      duration: 1, stagger: { each: 0.075, from: 'start' }, ease: E.expo,
       scrollTrigger: { trigger: '.board', start: 'top 88%', once: true },
     });
 }

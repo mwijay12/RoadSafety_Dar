@@ -44,6 +44,10 @@
   <!-- ══════════ 01 · HERO ══════════ -->
   <section class="hero" data-theme="ink">
     <div class="hero__media"><img src="assets/img/hero-sign.jpg" alt="A hand holds a bottle of roselle juice in front of the Vintage Juice Point brass-rimmed sign on a terracotta wall" /></div>
+    <!-- WebGL light on top of the photograph, scroll-aware. js/herofield.js
+         puts a canvas here; without WebGL the CSS wash in .hero__field is
+         what you see, so this is never an empty layer. -->
+    <div class="hero__field" data-herofield aria-hidden="true"></div>
     <div class="hero__grain" aria-hidden="true"></div>
 
     <div class="hero__top">
