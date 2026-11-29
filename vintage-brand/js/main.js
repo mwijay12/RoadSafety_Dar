@@ -43,11 +43,20 @@ function prepareLines(container) {
     const inner = document.createElement('span');
     while (ln.firstChild) inner.appendChild(ln.firstChild);
     // A real space after every line but the last. The line boxes are block
-    // level, so screen readers, search engines and copy/paste otherwise see
-    // "Threewaystotake it" — the space collapses visually but survives in the
-    // text content.
+    // level, so screen readers, search engines and copy/paste otherwise read
+    // the heading as one word ("Asilisafi."). The trailing space collapses
+    // visually and survives in the text content.
     if (i < lines.length - 1) inner.appendChild(document.createTextNode(' '));
     ln.appendChild(inner);
+  });
+  // Some headings are already wrapped by the time we get here (quote rows,
+  // cards). Give those the same trailing space so every heading reads the
+  // same way to extractors.
+  lines.forEach((ln, i) => {
+    const inner = ln.firstElementChild;
+    if (!inner || i === lines.length - 1) return;
+    if (/\s$/.test(inner.textContent)) return;
+    inner.appendChild(document.createTextNode(' '));
   });
   if (label && !container.hasAttribute('aria-label')) {
     container.setAttribute('aria-label', label);
