@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Vintage Juice Point cup monogram">
+  <symbol id="mark" viewBox="0 0 600 600">
+    <!-- The monogram is the same cup as the round label, stripped to strokes so
+         it can inherit currentColor everywhere it is used (nav, admin, favicon).
+         Lid first, then body, then the bent straw: without the dome and the
+         horizontal straw tip the mark reads as a keyhole at avatar size. -->
+    <g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="300" cy="300" r="238" stroke-width="9"/>
+      <circle cx="300" cy="300" r="212" stroke-width="2.6" opacity="0.7"/>
+
+      <!-- cup body, tapering to the base -->
+      <path d="M232 246 L368 246 L354 414 Q351 436 329 436 L271 436 Q249 436 246 414 Z" stroke-width="13"/>
+      <!-- rim overhangs the body -->
+      <path d="M214 246 L386 246" stroke-width="15"/>
+      <!-- domed lid -->
+      <path d="M238 246 Q238 196 300 196 Q362 196 362 246" stroke-width="13"/>
+      <!-- bent straw: rises, then turns horizontal -->
+      <path d="M328 200 L341 150 Q343 142 351 142 L392 142" stroke-width="13"/>
+    </g>
+  </symbol>
+</svg>
