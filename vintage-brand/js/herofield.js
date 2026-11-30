@@ -63,7 +63,12 @@ void main() {
 
   // The vertical direction is the transition itself: top is the section
   // leaving, bottom is the section arriving.
-  float t = uv.y;
+  //
+  // gl_FragCoord.y is 0 at the BOTTOM of the framebuffer, not the top. Flip
+  // it before anything else uses it — without this the whole band renders
+  // upside-down: the destination colour ends up above the seam, so the
+  // section below hard-cuts into the leaving colour with brass in between.
+  float t = 1.0 - uv.y;
 
   // Two slow octaves give the boundary an organic edge instead of a ruler
   // line. The pointer nudges the sample point, so the seam breathes toward
